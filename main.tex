@@ -1,0 +1,1379 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={The mean number of affine diameters of a convex body}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\cl}{\overline}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\inte}{int}
+\DeclareMathOperator{\MA}{MA}
+\DeclareMathOperator{\ri}{ri}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\bd}{bd}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\spt}{spt}
+\title{The mean number of affine diameters of a convex body}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize finiteness of the mean number of affine diameters
+through a point. On the difference body, take the union of exposed
+faces whose two summands contain parallel segments. The mean is
+finite exactly when this union has surface area zero. A ball plus
+a segment answers a question of B\'ar\'any, Hug and Schneider
+negatively in every dimension at least three. The integral restricted
+to points of finite count, divided by the volume of the whole body,
+is at most $2^d-1$, with equality exactly for simplices. Relative
+to the volume of the difference body the sharp upper bound is
+$d/2^d$, even for analytic bodies of positive curvature.
+We show that the proposed lower estimate of Makeev fails for
+constant-width bodies in every dimension at least three.
+\end{abstract}
+
+\section{The question and the results}
+Let $K\subset\R^d$, $d\ge2$, be compact and convex with nonempty
+interior. An \emph{affine diameter} joins two points of $K$ on opposite parallel
+supporting hyperplanes. Let $N_K(q)$ count these segments through an
+interior point $q$, possibly infinitely many, ignoring orientation
+and multiplicity of supporting normals. Put
+\[
+ \overline N(K)=\frac1{|K|}\int_{\inte K}N_K(q)\,dq,\qquad
+ Q_f=\{q\in\inte K:N_K(q)<\infty\}.
+\]
+This is the mean in \cite[(1.1)]{BHS}. The count is Borel by
+\cite[Section~2]{BHS}, as also recalled below.
+
+Write $D=K-K$ and $\bd L$ for the boundary of a set $L$, denote support functions by $h_L$, and write
+$F(L,v)=\{x\in L:v\cdot x=h_L(v)\}$. In \cite[p.~798]{BHS}, general relative
+position of $K,-K$ means
+\[
+ \dim F(K,v)+\dim F(K,-v)=\dim F(D,v)
+                 \qquad\text{for every }v\in S^{d-1}.
+\]
+Their \emph{$(d-1)$-general relative position} requires equality
+only when the right side is $d-1$. Their Question on that page asks
+whether this weaker hypothesis implies $\overline N(K)<\infty$.
+The preprint \cite[v2, p.~2]{BHS} calls this same weaker condition
+general relative position. Reflecting the second face does not alter
+the dimension of a face sum.
+
+Let $\mathcal B$ consist of the normals for which equality fails.
+Since $F(D,v)=F(K,v)-F(K,-v)$, these are exactly the directions
+where the opposite faces contain parallel nondegenerate segments.
+Indeed their direction spaces then intersect nontrivially, and
+conversely one can take short segments through relative interior
+points. Put $Z=\bigcup_{v\in\mathcal B}F(D,v)$.
+
+\begin{theorem}\label{thm:finite}
+The following conditions are equivalent.
+\[
+ \HH^{d-1}(Z)=0,\qquad |Q_f|=|K|,\qquad \overline N(K)<\infty .
+\]
+If they fail, a set of positive volume consists of points each lying
+on continuum many distinct affine diameters.
+\end{theorem}
+
+\begin{theorem}\label{thm:upper}
+With $K_t=(1-t)K+t(-K)$, every convex body satisfies
+\[
+ \frac1{|K|}\int_{Q_f}N_K(q)\,dq
+ \le\frac{d+1}{|K|}\int_0^1|K_t|\,dt-1\le 2^d-1.
+\]
+The leftmost quantity equals $2^d-1$ if and only if $K$ is a simplex.
+\end{theorem}
+
+The denominator is the volume of all of $K$. Under the conditions
+of Theorem~\ref{thm:finite} this bounds the full mean. In that case
+$\overline N(K)\ge1$, with equality exactly for centrally symmetric
+bodies, as shown in Section~\ref{sec:null}.
+
+\begin{theorem}\label{thm:diff}
+For every convex body,
+\[
+      \int_{Q_f}N_K(q)\,dq\le\frac{d}{2^d}|K-K|.
+\]
+For strictly convex bodies the integral is over the whole interior
+up to a null set. For $C^2$ boundaries of positive Gauss curvature
+the inequality is strict, and the count is finite and odd almost
+everywhere. The coefficient remains optimal even for analytic
+boundaries of positive curvature.
+\end{theorem}
+
+Theorem~\ref{thm:diff} answers the upper bound questions of Makeev
+and of Domokos and L\'angi. Section~\ref{sec:makeev} gives the exact
+formulations, a short proof of Makeev's upper estimate in positive
+curvature and counterexamples to his lower estimate.
+Section~\ref{sec:mixed} proves the sharp coefficient.
+
+\subsection*{A negative answer in every dimension $d\ge3$}
+Take $a>0$ and let $K$ be the sum of the closed Euclidean unit ball
+and $[-a,a]e_d$. Since $D=2K$, its exposed faces are points or segments.
+None has dimension $d-1$. Thus the hypothesis of the Question holds.
+For a horizontal unit normal $(v,0)$, however, the two opposite
+faces of $K$ are the segments $\{\pm v\}\times[-a,a]$. This violates
+general relative position.
+
+Every point $q=(rv,z)$ with $0\le r<1$, $|z|<a$, $v\in S^{d-2}$
+belongs to continuum many affine diameters. Indeed, put $t=(1-r)/2$.
+For each $|s|<a-|z|$ the points
+\[
+ x_s=(v,z+ts),\qquad y_s=(-v,z-(1-t)s)
+\]
+lie on those opposite faces and $(1-t)x_s+ty_s=q$. The positive
+endpoint varies injectively with $s$, even with $v$ fixed at $r=0$.
+This open cylinder has positive volume, so the mean is infinite.
+The example can be arbitrarily close to a ball. Its offending normals
+form an equator, which illustrates why one must measure their faces
+on the difference body.
+
+\subsection*{Context and proof strategy}
+For polytopes in $(d-1)$-general relative position,
+B\'ar\'any, Hug and Schneider proved equality in the first upper
+estimate of Theorem~\ref{thm:upper} and the sharp simplex bound
+\cite[Theorem~1.1]{BHS}. Here all lower-dimensional faces together
+contribute zero surface area. In the plane the two conditions coincide
+and \cite[Theorem~1.2]{BHS} gives the mean between $1$ and
+$|D|/(2|K|)\le3$, with rigidity at both extremes. For a ball the
+mean is one whereas the volume expression in our first estimate is $d$.
+
+If $h_K$ is $C^2$ away from zero, use $D$ as gauge body in
+\cite[Section 2.3, Theorem~2.19]{Hug}. All exposed faces of both
+bodies are singletons, ensuring general relative position.
+For opposite support points $x,y$ the gauge vector is $x-y$.
+The ray $x-s(x-y)$ meets the interior only for $0<s<1$, so counting
+relative normals by pairs of points and gauge vectors gives twice
+our count. This yields the earlier upper bound $(|K+D|/|K|-1)/2$
+for that class.
+
+A Lipschitz property of relative projection used in the planar proof
+fails in higher dimensions \cite[Section~6]{BHS}. We control volumes
+of subgradient differences and retain a signed Jacobian on the graph
+of the chord map. This detects both persistence of individual chords
+and the directions responsible for infinite counts.
+
+\section{Two questions about the difference body}\label{sec:makeev}
+
+This section can be read independently of the general argument.
+Write $A(K)=|K|\overline N(K)$ and
+\[
+ K_i=\{q\in\inte K:N_K(q)=i\},\qquad
+ M(K)=\sum_{j\ge0}(2j+1)|K_{2j+1}|.
+\]
+For an earlier planar bound for the full integral with $C^3$
+boundary of nonzero curvature see \cite[(1.1), Section~2]{Ch}.
+After his planar inequality, Makeev \cite[p.~235, question following
+Theorem~1.1]{Makeev} asks whether
+\begin{equation}\label{eq:makeev}
+              |D|/2^d\le M(K)\le |D|/2
+\end{equation}
+extends to higher dimensions. We first take the hypotheses of the
+preceding theorem, namely $C^2$ boundary of positive Gauss curvature.
+For the next two arguments we need only $M(K)\le A(K)$.
+
+Domokos and L\'angi ask whether $A(K)>|D|/2$ is possible for a
+strictly convex body with $C^2$ boundary \cite[Question~4, p.~13
+of the revised manuscript]{DL}. This is Question~3 in the first
+preprint. Their Definition~2 uses longest chords in each parallel
+class and their $D(K)$ is our $A(K)$. Indeed the available differences
+in a given direction form a radius of $D$, so $[x,y]$ is longest
+precisely when $x-y\in\bd D$. A supporting normal there puts $x,y$
+in opposite faces of $K$, and the converse follows by subtraction.
+Their Remark~5 already gives the upper estimate for bodies of constant
+width. Strict convexity alone does not ensure positive curvature even
+for smooth boundaries. We return to the full question in
+Section~\ref{sec:mixed}. We do not address their separate question
+about roots of a Jacobian.
+
+\subsection{A direct upper estimate in positive curvature}
+Let $\partial K$ be $C^2$ with positive Gauss curvature. All principal
+curvatures are positive by convexity, so there are no boundary segments
+and the Gauss map has a $C^1$ inverse $x(v)$ on $S^{d-1}$. In the
+common tangent space $v^\perp$ write $A=dx_v$, $B=dx_{-v}$, both
+symmetric positive definite, and $w(v)=v\cdot(x(v)-x(-v))>0$.
+The map
+\[
+ Q(v,t)=(1-t)x(v)+t x(-v),\qquad 0<t<1,
+\]
+counts each chord twice by uniqueness of the endpoint normals.
+Its tangential derivative is $(1-t)A-tB$ and the last derivative has
+normal component $-w(v)$. Thus by the area formula
+\cite[Theorem~3.18]{Hajlasz}, with $C=A+B$,
+\begin{equation}\label{eq:Q}
+ 2A(K)=\int_{S^{d-1}}w(v)\int_0^1|\det(A-tC)|\,dt\,dS(v).
+\end{equation}
+Here $dS$ is surface area. We may partition the domain into Borel
+pieces in compact coordinate patches on which the map is Lipschitz,
+with the surface factor accounting for the use of orthonormal frames.
+
+The eigenvalues $\lambda_i$ of $C^{-1/2}AC^{-1/2}$ lie in $(0,1)$.
+H\"older's inequality yields
+\[
+ \int_0^1\frac{|\det(A-tC)|}{\det C}\,dt
+ =\int_0^1\prod_{i=1}^{d-1}|\lambda_i-t|\,dt
+ \le\prod_{i=1}^{d-1}
+  \left(\frac{\lambda_i^d+(1-\lambda_i)^d}{d}\right)^{1/(d-1)}
+ <\frac1d.
+\]
+The support point of $D$ is $x(v)-x(-v)$ with derivative $C$.
+This parametrizes $\bd D$ injectively since a second normal would
+also support $K$ at $x(v)$. The divergence theorem applied to the
+identity vector field gives
+\[
+        2A(K)<\frac1d\int_{S^{d-1}} w\det C\,dS=|D|.
+\]
+
+\subsection{A constant-width counterexample to the lower estimate}
+Let $d\ge3$, $0<\eps<1/100$, $s=v_1$ on the sphere, and set
+\[
+ H(y)=|y|+\eps y_1^3/|y|^2\quad(y\ne0),\qquad H(0)=0.
+\]
+Then $x(v)=\nabla H(v)=v+\eps b(v)$, with $b(v)=3s^2e_1-2s^3v$.
+For $a\perp v$,
+\[
+ db_v(a)=6s(a\cdot e_1)(e_1-sv)-2s^3a .
+\]
+The tangent eigenvalues are $-2s^3$ repeated $d-2$ times and
+$6s-8s^3$ once, also valid at the poles. Thus the Hessian of $H$
+is positive definite tangentially and zero radially. Homogeneity
+gives convexity on lines avoiding zero, and the slopes increase
+across zero since $H(v)+H(-v)=2$. Therefore $H$ supports the convex
+hull $K_\eps$ of the points $x(v)$, by the supporting linear
+inequality and equality in direction $v$. This body contains
+$(1-\eps)B^d$, where $B^d$ is the unit ball, and $K_\eps-K_\eps=2B^d$.
+Differentiability gives unique support points, and strict convexity
+of $H$ on segments between nonparallel unit vectors forbids a common
+support point. Opposite normals are separated by the width. Thus
+$x$ is an analytic embedding onto the boundary with positive curvature.
+
+Since $b$ is even, putting $r=1-2t$ gives $Q=rv+\eps b(v)$. Hence
+\[
+ A(K_\eps)=\tfrac12\int_{S^{d-1}}\int_{-1}^1
+ \left|(r-2\eps s^3)^{d-2}(r+\eps(6s-8s^3))\right|\,dr\,dS .
+\]
+Denote the polynomial inside the absolute value by $P$. We may replace
+$|P|$ by $(\operatorname{sgn}r)^{d-1}P$ with integrated error
+$O_d(\eps^d)$. The expressions agree for $|r|>14\eps$, and both
+are $O_d(\eps^{d-1})$ in the remaining interval. The constant term
+in $\eps$ integrates to $|B^d|$ and the linear term is odd in $r$.
+The signed $r^{d-3}$ factor of the quadratic term integrates, including
+the factor $1/2$, to $1/(d-2)$. Consequently
+\[
+\begin{aligned}
+ A(K_\eps)&=|B^d|+\eps^2\int_{S^{d-1}}\!
+  \left[(-2s^3)(6s-8s^3)+\tfrac{d-3}{2}(-2s^3)^2\right]dS+O_d(\eps^3)\\
+ &=|B^d|+\eps^2\int_{S^{d-1}}\big[-12s^4+(2d+10)s^6\big]\,dS+O_d(\eps^3)\\
+ &=|B^d|-\eps^2\frac{2(d-1)}{d+4}\int_{S^{d-1}}s^4\,dS+O_d(\eps^3).
+\end{aligned}
+\]
+Indeed $\int s^6\,dS=5\int s^4\,dS/(d+4)$ by integrating the
+derivative of $s^5(1-s^2)^{(d-1)/2}$ and using the density proportional
+to $(1-s^2)^{(d-3)/2}$. Thus for small positive $\eps$,
+\[
+       M(K_\eps)\le A(K_\eps)<|B^d|=|K_\eps-K_\eps|/2^d.
+\]
+In dimension two the sign replacement already costs second order.
+
+\section{A covering estimate for two convex functions}\label{sec:cover}
+
+The difference of two subgradients can be controlled in volume by their
+sum. We will use both the shape of the covering sets and their total
+volume.
+
+Write $|\,\cdot\,|$ for Euclidean length or Lebesgue measure in the
+indicated space, $|\,\cdot\,|^*$ for outer measure and $\bd$ for
+topological boundary. For a finite convex function $H$ on $\R^m$
+write $\partial H$ for its subdifferential and put
+\[
+ \partial H(E)=\bigcup_{x\in E}\partial H(x),\qquad
+ \MA_H(E)=|\partial H(E)|.
+\]
+The sets of slopes are measurable for Borel $E$ up to null sets.
+We recall the details and a continuity property.
+Finite convex functions are locally Lipschitz, with closed subgradient
+graph and locally bounded slopes. Indeed, values at the vertices bound
+the function above on a cube, reflection about the center bounds it
+below, and secants on a smaller cube bound the slopes. The same bounds
+are uniform under locally uniform convergence. Passing to the limit
+in the subgradient inequality places any limiting pair in the limiting
+graph.
+
+Almost every slope $s$ occurs at most once. Consider the conjugate
+$H^*(s)=\sup_x(s\cdot x-H(x))$. The boundary of its effective domain
+is null (as is the whole domain if lower dimensional). In the interior,
+$H(x)-s\cdot x$ is coercive by testing nearby slopes $s\pm c e_i$ in
+the definition. Each minimizer is a subgradient of $H^*$ at $s$.
+The coordinate derivatives exist almost everywhere by one-dimensional
+convexity and Fubini, and there they determine the minimizer $x(s)$
+uniquely and measurably. Thus Lebesgue measure on the interior of the
+domain lifted by $s\mapsto(x(s),s)$ gives a locally finite graph
+measure $\Lambda_H$ with first marginal $\MA_H$.
+
+If $H_j\to H$ locally uniformly, then $\Lambda_{H_j}\to\Lambda_H$
+against compactly supported continuous tests. Indeed, at a slope with
+a unique minimizer as above, the minimum is strictly separated from
+the values on the boundary of a large ball. Eventually the minima
+for $H_j(x)-s\cdot x$ are attained inside and all minimizers converge
+to $x(s)$. Outside the domain no bounded subsequence of minimizers is
+possible. Discarding countably many exceptional null sets for the
+sequence, dominated convergence applies in the slope variable. Local
+boundedness of the slopes gives convergence of the first marginals.
+
+For smooth functions with positive definite Hessian the gradient is
+injective, so $\MA_H=\det D^2H\,dx$. For any finite convex $f,g$,
+\begin{equation}\label{eq:polynomial}
+ \MA_{\alpha f+\beta g}
+   =\sum_{i=0}^m\alpha^{m-i}\beta^i\mu_i,\quad
+ \mu_i\ge0,\quad \sum_i\mu_i=\MA_{f+g}\qquad(\alpha,\beta\ge0).
+\end{equation}
+Smooth by convolution and add positive quadratic terms tending to
+zero. For the approximants expand the determinant. The coefficients
+are nonnegative by reducing the first Hessian to the identity and
+diagonalizing the second by congruence. Convergence at $\alpha=1$ and
+$m+1$ distinct positive values of $\beta$ gives convergence of the
+coefficient measures by interpolation, proving \eqref{eq:polynomial}.
+
+\begin{lemma}\label{lem:boxes}
+Let $F,G$ be finite convex functions on $\R^m$ and
+$P_x=\partial F(x)-\partial G(x)$. For any compact $E$ and any
+$\rho>0$ there are finitely many full-dimensional compact convex
+sets $D_i$ and $x_i\in E$ such that
+\[
+ \bigcup_{x\in E}P_x\subset\bigcup_iD_i,\qquad
+ P_{x_i}\subset D_i,\qquad
+ \sum_i|D_i|\le C_m\MA_{F+G}(E)+\rho.
+\]
+Consequently $|\bigcup_{x\in E}P_x|^*\le C_m\MA_{F+G}(E)$ for Borel $E$.
+\end{lemma}
+
+\begin{proof}
+Assume $E$ nonempty. Write $H=F+G+\eps |x|^2$, $\eps>0$.
+For every $v\in E$ and a common height $\delta>0$ choose $p_v$ so that
+\[
+ L_v(y)=H(y)-H(v)-p_v\cdot(y-v),\qquad S_v=\{y:L_v(y)\le\delta\}
+\]
+give a section with centroid $v$. Indeed minimize
+$\int_{\R^m}(\delta+H(v)+p\cdot(y-v)-H(y))_+\,dy$ in $p$.
+On bounded sets of $p$ the integrands have common compact support by
+the quadratic term. The integral tends to infinity with $|p|$, by
+integrating on a cap of the unit ball around $v$ pointing along $p$.
+The zero set of the expression inside the positive part meets each
+ray from $v$ just once by convexity and coercivity. Differentiating at
+a minimizer gives the centroid condition.
+
+Put $B_v=(S_v-v)\cap(v-S_v)$ and $A=2^{m+1}-1$. Then
+\[
+ B_v\subset S_v-v\subset A B_v,\qquad L_v\ge-A\delta.
+\]
+Indeed if a projection of $S_v-v$ is $[-b,a]$, the half-size copy
+about a point attaining $a$ has relative volume $2^{-m}$ and lies
+above $(a-b)/2$. The centroid condition gives $a\le Ab$.
+Apply this in every direction. For $y\in S_v$ the point
+$v-(y-v)/A$ is in $S_v$, giving the lower bound by convexity.
+For $r\ge1$ we have $\{L_v\le r\delta\}\subset v+r(S_v-v)$ by
+contraction towards $v$. Also for $y\in S_v$,
+\[
+ \tfrac{\eps}{2}|y-v|^2\le L_v(y)-2L_v((v+y)/2)\le(1+2A)\delta.
+\]
+Thus the sections shrink uniformly as $\delta\downarrow0$ for fixed $\eps$.
+
+\smallskip\noindent\emph{Choosing sections.}
+For $x\in v+B_v/2$ consider
+\[
+ U_x=\{w:H(x+w)+H(x-w)-2H(x)\le2(A+1)\delta\}.
+\]
+Then $B_v/2\subset U_x\subset A(3A+4)B_v$. For the first inclusion
+use $x\pm w\in S_v$. For the second, cancellation of the affine
+terms gives $L_v(x\pm w)\le(3A+4)\delta$, and we take half the
+difference of the two points. Put $L=2A(3A+4)$ and
+$\eta=1/(2+4L)$. From a finite cover of $E$ by
+$v+\eta\inte B_v$, choose a maximal subfamily with the closed sets
+$v_i+\eta B_{v_i}$ pairwise disjoint. Write $B_i=B_{v_i}$ and
+similarly for the other data. If the closed set at $v$ meets the
+one at $v_i$, comparison at a common point gives $B_v\subset L B_i$.
+Hence $v+\eta B_v\subset v_i+\eta(B_i+2B_v)\subset v_i+B_i/2$.
+The enlarged sets $v_i+B_i/2$ cover $E$.
+
+\smallskip\noindent\emph{Controlling the slopes.}
+Choose $a_i\in\partial F(v_i)$ and $b_i\in\partial G(v_i)$.
+Subtract the respective supporting affine functions, leaving nonnegative
+functions $F_i,G_i$. For $w\in B_i$,
+\[
+ \sum_\pm (F_i+G_i)(v_i\pm w)+2\eps |w|^2
+     =L_i(v_i+w)+L_i(v_i-w)\le2\delta .
+\]
+At $x\in v_i+B_i/2$ test the subgradient inequalities at $x\pm w/2$.
+With $B_i^\circ$ the polar, this gives
+\[
+ P_x\subset D_i=a_i-b_i+8\delta B_i^\circ.
+\]
+We compare these sets with $Q_i=p_i+\delta B_i^\circ/(2A)$.
+For $z\in Q_i$ let $J(y)=H(y)-z\cdot y$. On $S_i$,
+\[
+ -(A+1/2)\delta\le J(y)-J(v_i)\le 3\delta/2,
+ \qquad J(y)-J(v_i)\ge\delta/2\quad(y\in\bd S_i).
+\]
+Thus $J$ has its unique minimizer $b$ inside $S_i$, so
+$Q_i\subset\partial H(S_i)$. For all indices with $z\in Q_i$, put
+$U=\{J\le J(b)+\delta/2\}$ and $M=2(A+2)$. Then
+\[
+ U\subset S_i\subset\{J\le J(b)+(A+2)\delta\}\subset b+M(U-b).
+\]
+The first inclusion follows by intersecting segments from $b$ with
+$\bd S_i$, the last by convexity. The disjoint sets $v_i+\eta B_i$
+inside this last set have volume at least $(\eta/A)^m|U|$ each.
+Hence the multiplicity of the $Q_i$ is at most $(MA/\eta)^m$.
+
+For any $r>0$ take $\delta$ so small that all $S_i$ lie in the closed
+$r$-neighborhood $E_r$ of $E$. The volume ratio of $D_i$ to $Q_i$
+is $(16A)^m$, so $\sum_i|D_i|\le C_m|\partial H(E_r)|$.
+As $\eps\downarrow0$ the latter slope set lies in shrinking
+neighborhoods of the compact set $\partial(F+G)(E_r)$ since
+$\partial H(x)=\partial(F+G)(x)+2\eps x$. These compact limit sets
+decrease to $\partial(F+G)(E)$ as $r\downarrow0$ by the closed graph
+property. Choosing first $r$, then $\eps$, then $\delta$ proves the
+claim with $x_i=v_i$. The outer measure bound extends to open sets by
+compact exhaustion and then to Borel sets by outer regularity.
+\end{proof}
+
+\subsection*{Removing relative boundaries}
+For a convex set $Q$ let $\ri Q$ denote its interior in its affine
+hull. We need to discard the relative boundaries of a whole family at
+once. The family may consist of proper subsets of the differences
+in Lemma~\ref{lem:boxes}.
+
+\begin{lemma}\label{lem:relbd}
+In the setting of Lemma~\ref{lem:boxes}, suppose that on a compact
+set $E$ we have nonempty compact convex sets $Q_x\subset P_x$
+with closed graph. Then
+\[
+              \left|\bigcup_{x\in E}(Q_x\setminus\ri Q_x)\right|^*=0.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mu=\MA_{F+G}$. The map $x\mapsto Q_x$ into the compact
+subsets of a fixed ball with the Hausdorff metric is Borel. Indeed
+the graph is compact by local boundedness, so hitting a closed set
+is a closed condition and hitting an open set is a countable union of
+closed conditions. These tests generate the Hausdorff topology.
+By Lusin's theorem we can work on countably many compact pieces on
+which this map is continuous. Their complement is $\mu$-null and has
+null image by Lemma~\ref{lem:boxes}.
+
+For $k=\dim Q_x>0$ choose a coordinate projection $\pi$ onto $k$
+coordinates with $|\pi Q_x|_k>0$, where the subscript indicates
+dimension. It restricts to an affine isomorphism on the affine hull.
+The choice can be made measurably by taking the largest dimension
+with positive projected volume and then the first such projection
+in a fixed order. Volumes of compact convex sets are continuous
+under Hausdorff convergence. This follows by enclosing each set in
+small neighborhoods of the other and, for a full-dimensional limit,
+using an inner ball and homotheties about its center. In this latter
+case boundaries converge as well, since compact subsets of the
+interior eventually remain in the interior and each boundary point
+is approached along a ray from the center.
+
+Fix $\alpha>0$. Group the points further by the first finite union
+$O$ of rational open boxes, in a fixed enumeration, with
+\[
+          \bd(\pi Q_x)\subset O,\qquad
+          |O|_k\le\alpha|\pi Q_x|_k .
+\]
+Such a choice exists by compactness and the nullity of the boundary
+of a convex body, and gives Borel groups by the continuity just
+described. Zero-dimensional sets have empty relative boundary.
+
+On a compact subset $L$ of a single group take the cover of
+Lemma~\ref{lem:boxes}. Only $D_i\cap\pi^{-1}O$ is needed to cover the
+relative boundaries. For any full-dimensional compact convex $D'$,
+\[
+ |D'\cap\pi^{-1}O|\le
+   2^m\,|D'|\, |O|_k/|\pi D'|_k .
+\]
+Indeed, for each $z\in\pi D'$ the fibers above $(z+\pi D')/2$
+contain translates of half the fiber above $z$. Integrating bounds
+the volume of every fiber by $2^m|D'|/|\pi D'|_k$. For $k=m$
+the estimate is immediate. As $D_i$ contains $Q_{x_i}$ for some
+$x_i\in L$, the relative boundaries over $L$ have outer volume at
+most $2^m\alpha(C_m\mu(L)+\rho)$. Let $\rho$ tend to zero. Taking
+disjoint compact pieces exhausting the groups up to a $\mu$-null
+set and applying Lemma~\ref{lem:boxes} to the remainder gives at
+most $2^m\alpha C_m\mu(E)$ in total. Now let $\alpha$ tend to zero.
+\end{proof}
+
+\section{The chord map and the volume of its image}\label{sec:chord}
+Write $d=n+1$ and use orthonormal coordinates in which an oriented
+normal is represented by $(u,1)$, $u\in\R^n$. The positive and negative
+coordinate hemispheres suffice for a finite atlas. We work in one fixed
+chart at a time. With $h_C$ denoting the support function of $C$, put
+\[
+ f(u)=h_K(u,1),\quad g(u)=h_{-K}(u,1),\quad h=f+g>0,\quad
+ A=\partial f,\quad B=\partial g,\quad S=\partial h=A+B .
+\]
+The horizontal projections of the exposed faces of $K$ and $-K$ at this
+normal are $A(u)$ and $B(u)$. Indeed, the one-sided directional
+derivative of a maximum of affine functions with compact coefficient
+set is the maximum of the active slopes in that direction, by taking
+a convergent subsequence of maximizers. It gives the support function
+of the subdifferential. Adding directional derivatives gives the
+displayed sum rule.
+
+For $a\in A(u)$ and $b\in B(u)$ the positive and negative endpoints
+are $(a,f(u)-u\cdot a)$ and $(-b,-g(u)+u\cdot b)$. With
+$t\in J=(0,1)$ write
+\begin{equation}\label{eq:chord}
+ \begin{aligned}
+ P(u,t)&=(1-t)A(u)-tB(u),\qquad p=(1-t)a-tb,\\
+ T(u,t,a,b)&=(p,z),\qquad z=(1-t)f(u)-tg(u)-u\cdot p .
+ \end{aligned}
+\end{equation}
+We call $(u,t)$ a \emph{root} of $q=(p,z)$ if some $a,b$ give this
+value. For given $u,q$, taking the normal component determines $t$.
+For a parameter set $E$, the image $T(E)$ includes every admissible
+choice of $a,b$. We also use $T$ on subsets of the full graph, where
+those choices may be restricted. Put $\nu=\MA_h$ and $\rho=\nu\,dt$.
+All local volume estimates are on a fixed compact parameter box in
+$\R^n\times J$. We can exhaust the chart by countably many such boxes.
+
+\subsection{Cutting down the endpoints}
+For closed convex $C,D\subset\R^n$ restrict $K$ and $-K$ to points with
+horizontal coordinates in $C$ and $D$, respectively. Call the resulting
+sets $K_C,L_D$, discarding empty cuts. Denote the associated functions
+by $f_C,g_D$ and use the notation $T_{C,D}$ and
+$\nu_{C,D}=\MA_{f_C+g_D}$. On the closed set
+\[
+ U_{C,D}=\{u:A(u)\cap C\ne\varnothing,\ B(u)\cap D\ne\varnothing\}
+\]
+the support values are unchanged and the new subdifferentials are
+$A(u)\cap C$ and $B(u)\cap D$.
+
+\begin{lemma}\label{lem:cut}
+For every Borel parameter set $E\subset U_{C,D}\times J$ in the fixed
+box, with a constant independent of the cuts,
+\begin{equation}\label{eq:volume}
+ |T_{C,D}(E)|^*\le C_0(\nu_{C,D}\,dt)(E).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take $E$ compact. Use functions on $\R^d$ and a change of variables
+given by
+\[
+ F=h_{K_C},\qquad W=F+h_{L_D},\qquad G=\tfrac12(W_+)^2,\qquad
+ \xi=t(u,1)/h(u).
+\]
+At these $\xi$ we have $W(\xi)=t$ and
+$\partial G(\xi)=t(\partial F(\xi)+\partial h_{L_D}(\xi))$.
+Using the same point of $\partial F(\xi)$ twice gives every value
+of $T_{C,D}$ in $\partial F(\xi)-\partial G(\xi)$.
+The sum $\partial(F+G)(\xi)$ is the exposed face of
+$(1+t)K_C+t L_D$ with normal $(u,1)$. Above each horizontal coordinate
+$x$ in this face the vertical coordinate is
+\[
+ \min_{v\in M}\big((1+t)f_C(v)+t g_D(v)-v\cdot x\big)
+\]
+for any fixed compact box $M$ containing the normal parameters.
+The minimum is attained at $u$. This formula is uniformly Lipschitz
+in $(x,t)$, with bounds depending only on $K$ and $M$. The domain of
+pairs $(x,t)$ so obtained is compact, with sections
+$\partial((1+t)f_C+t g_D)(E_t)$ for $E_t=\{u:(u,t)\in E\}$.
+Lemma~\ref{lem:boxes} applied on the compact image $\xi(E)$, the volume
+bound for a Lipschitz image and Fubini give
+\[
+ |T_{C,D}(E)|\le C_1\int_J\MA_{(1+t)f_C+t g_D}(E_t)\,dt
+ \le 2^n C_1\int_J\nu_{C,D}(E_t)\,dt
+\]
+by \eqref{eq:polynomial}. Compact exhaustion of relatively open sets
+and outer regularity in the restricted box finish the proof.
+\end{proof}
+
+\subsection{Exceptional chords}
+Without cuts we have $|T(E)|^*\le C_0\rho(E)$. This removes all points
+on chords admitting several oriented unit normals for the same ordered
+endpoints. Indeed two such normals cannot be opposite. Positive
+combinations give an arc of normals and, in a suitable chart, a segment
+of $u$'s along which $h$ is affine, with both endpoints active. At an
+interior point of this segment every supporting affine function of $h$
+agrees with $h$ on the whole segment. All such slopes thus belong to the
+null set of slopes with multiple contacts. The midpoints of nontrivial
+segments of affinity form a Borel set, by exhausting with bounded closed
+boxes and segments of length at least $1/j$. This set has $\nu$-measure
+zero, so \eqref{eq:volume} applies.
+
+Another null set contains all images with $p\notin\ri P(u,t)$.
+Use $F,G,\xi$ from the proof above without cuts. On the compact image
+of the parameter box the map $(u,t)\mapsto\xi$ has continuous inverse,
+since $u$ is recovered from the ray and $t=W(\xi)$. The set $Q_\xi$
+of all values of \eqref{eq:chord} at these fixed parameters is a compact
+convex subset of $\partial F(\xi)-\partial G(\xi)$ with closed graph.
+It projects affinely and bijectively onto $P(u,t)$.
+Lemma~\ref{lem:relbd} gives the assertion.
+
+If $p\in\ri P(u,t)$ it has a representation with $a\in\ri A(u)$ and
+$b\in\ri B(u)$. Start with any such pair, extend the segment from its
+image to $p$ a little beyond $p$ in $P(u,t)$, and interpolate with a
+representation of the new point. In case the images already agree,
+nothing needs to be done. If the direction spaces of $A(u),B(u)$ share
+a nonzero vector $v$, the choices
+$a+\ell t v,b+\ell(1-t)v$ then give infinitely many distinct chords
+through $q$ as $\ell$ varies near zero. Horizontal projection is
+injective on each supporting hyperplane. Consequently, at almost every
+interior point with finitely many chords, every root lies over
+\[
+ U_*=\{u:\dim S(u)=\dim A(u)+\dim B(u)\}.
+\]
+This is Borel by the dimension tests in Lemma~\ref{lem:relbd}.
+Both sum and weighted difference determine the pair $a,b$ uniquely
+over $U_*$. In particular the endpoints lie in the relative interiors
+of their faces. The roots are isolated since each of the finitely many
+oriented chords gives just one normal and one $t$.
+
+\subsection{An estimate retaining both endpoints}
+Over $U_*$ lift $\Lambda_h$ from $(u,s)$ to $(u,a,b)$ by the unique
+decomposition $s=a+b$, and denote this measure by $\lambda$.
+The lifting is relatively continuous by local boundedness, closedness
+of both graphs and uniqueness of the limiting decomposition.
+For any Borel part $\mathcal D$ of the joint graph over $U_*$,
+including $t$ in the fixed parameter box, we claim
+\begin{equation}\label{eq:joint}
+ |T(\mathcal D)|^*\le C_0(\lambda\,dt)(\mathcal D).
+\end{equation}
+For a closed product box restricting $(u,t),a,b$ to $E,C,D$,
+apply \eqref{eq:volume} on $E\cap((U_*\cap U_{C,D})\times J)$.
+The mass there for $\nu_{C,D}\,dt$ is precisely the
+$\lambda\,dt$ mass of the restricted graph. Indeed, at each such $u$
+the available sums are exactly the slopes of $f_C+g_D$, and each sum
+has a unique decomposition even before cutting. Thus both masses
+integrate the same slope volumes at fixed $t$. For a general set take
+an open neighborhood and cover it by countably many closed dyadic
+boxes with disjoint interiors contained in it. Use a translated grid
+avoiding the countably many coordinate levels of positive mass for the
+measure restricted to the fixed box. Intersecting each grid box with
+the fixed parameter box introduces no extra overlaps. Sum and use
+outer regularity to get \eqref{eq:joint}.
+
+\subsection{How many normals occur?}\label{sec:finite}
+For almost every interior $q$, even when $N_K(q)$ is infinite, there
+are only finitely many supporting normals among all its affine diameters.
+In fact the number of oriented normals is integrable. In one chart take
+a closed bounded normal box $M$ and for now take $\tau\le t\le1-\tau$,
+$0<\tau<1/2$. Subdivide this parameter box into disjoint Borel cells
+by repeated bisection, assigning common boundaries consistently.
+Choose half-open intervals, including any outer endpoints as needed.
+Each cell is a countable union of compact sets, and so is its image
+under the full chord relation by closedness and compactness over
+compact subsets. Thus the number of cells whose images contain $q$
+is measurable. It increases under refinement to the number of roots,
+since any finite subset will eventually be separated.
+
+By \eqref{eq:volume} each count integrates to at most $C_0\nu(M)$.
+The Lipschitz bound is uniform for $0\le t\le1$, so $C_0$ is independent
+of $\tau$. Apply monotone convergence to the subdivisions, then let
+$\tau\downarrow0$. Assign each normal to the first coordinate of
+largest absolute value, with its sign. The resulting chart boxes
+are disjoint on the sphere and exhaustible by closed boxes, so
+their counts add.
+
+Write $Y$ for the set of interior points admitting a chord with a
+normal in $\mathcal B$. Up to a null set,
+\begin{equation}\label{eq:infty}
+           \{q:N_K(q)=\infty\}=Y .
+\end{equation}
+Indeed, with only finitely many normals, infinitely many chords
+require two different decompositions at some root. Their differences
+give a common nonzero face direction. Conversely, outside the relative
+boundary exception above, every such bad normal gives continuum many
+chords by varying $\ell$. In particular almost every point with
+infinite count has continuum many chords.
+
+\section{Local degree at a finite chord count}\label{sec:roots}
+
+Take smooth convex approximations $f_l,g_l$ converging locally uniformly.
+Substitute these and their gradients into \eqref{eq:chord} to obtain
+single-valued maps $T_l$. We use Brouwer degree on relatively compact
+open parameter boxes $R$. If $\overline V$ is a closed target ball
+disjoint from $T(\bd R)$, then
+\[
+                 D_{R,V}=\deg(T_l,R,q),\qquad q\in V,
+\]
+is eventually constant and independent of the approximations.
+Indeed, if straight-line homotopies between arbitrarily late
+approximations could hit $\overline V$ on $\bd R$, take a converging
+subsequence of the boundary parameters, interpolation factors and
+gradients. Convexity of both limiting faces and the closed graph
+property would give a hit by \eqref{eq:chord}. The same argument
+works for two different approximating sequences.
+
+For an isolated root take $R$ with just that root in $\overline R$,
+lying in $R$, and take $V$ sufficiently small about the target.
+We call $D_{R,V}$ the \emph{local degree} in this chart. It is
+independent of the isolating box, by excision. Indeed, off a common
+smaller neighborhood of the root the compact remainders are root-free,
+and eventually so are their approximations. These definitions also
+apply to any pair of finite convex functions.
+
+\begin{lemma}\label{lem:nonzero}
+For almost every $q\in Q_f$ every root in the chosen charts has
+nonzero local degree.
+\end{lemma}
+
+\begin{proof}
+We build a signed measure whose restriction to a single root records
+its degree. In the approximations choose positive definite Hessians.
+Write $m_{i,l}$ for the density of the $i$th coefficient measure in
+\eqref{eq:polynomial} for $f_l,g_l$. Lift $m_{i,l}\,du$ by
+$u\mapsto(u,\nabla f_l,\nabla g_l)$. By the local mass bounds, pass to
+a common weakly converging subsequence on compactly supported tests,
+with positive limits $\lambda_i$ supported on the joint graph. Then
+\[
+ (u,a+b)_\#\sum_i\lambda_i=\Lambda_h,\qquad
+ \left.\sum_i\lambda_i\right|_{u\in U_*}=\lambda .
+\]
+The first identity uses the graph convergence in Section~\ref{sec:cover}
+and local boundedness of the lifted slopes. The second uses the unique
+decomposition. On this part write $\lambda_i=\theta_i\lambda$, where
+$\theta_i\ge0$ and $\sum_i\theta_i=1$ almost everywhere.
+
+With $h_l=f_l+g_l$, adding the $u$-weighted horizontal rows to the
+last row of $DT_l$ gives $(0,\ldots,0,-h_l)$. Thus
+\[
+ \det DT_l=-h_l\det\big((1-t)D^2f_l-tD^2g_l\big)
+          =-h_l\sum_i(1-t)^{n-i}(-t)^i m_{i,l}.
+\]
+In the joint parameter and target space the pushforwards of
+$\det DT_l\,du\,dt$ by $(u,t,T_l)$ converge weakly to
+\begin{equation}\label{eq:sigma}
+ \sigma=(u,t,T)_\#\left[-h(u)\sum_i(1-t)^{n-i}(-t)^i\lambda_i\,dt\right].
+\end{equation}
+Indeed the tests before pushforward converge uniformly on compact
+sets of parameters and bounded sets of endpoints. Replacing $-h_l$
+by $|h_l|$ and $-t$ by $t$ in the coefficients, keeping the same maps,
+gives positive dominating measures converging to a measure $\omega$
+with
+\begin{equation}\label{eq:domination}
+ |\sigma|\le\omega,\qquad
+ (u,t)_\#\omega=h(u)\MA_{(1-t)f+tg}(du)\,dt\le h(u)\rho .
+\end{equation}
+
+Over $U_*$ the map $(u,t,a,b)\mapsto(u,t,T)$ is injective with
+relatively continuous inverse. The signed density in
+\eqref{eq:sigma} before pushforward relative to $\lambda\,dt$ is
+\[
+           -h(u)\sum_i(1-t)^{n-i}(-t)^i\theta_i(u,a,b).
+\]
+For almost every $(u,a,b)$ it is a nonzero polynomial in $t$.
+After division by $-h(u)(1-t)^n$ it is a polynomial in $-t/(1-t)$
+whose coefficients sum to one. Thus it vanishes only on a
+$\lambda\,dt$-null set. Injectivity precludes cancellation, so
+\begin{equation}\label{eq:equivalent}
+ |\sigma|\big|_{u\in U_*}\quad\text{and}\quad
+ (u,t,T)_\#(\lambda\,dt)\quad\text{are mutually absolutely continuous}.
+\end{equation}
+Keeping both endpoints in the lift lets us distinguish different
+points of a single pair of faces.
+
+Take a countable base of boxes $R$ with $\rho(\bd R)=0$ by avoiding
+the countably many charged coordinate levels on each compact box.
+Use rational balls $V$ as above. For $\varphi\in C_c(V)$,
+\begin{equation}\label{eq:boxdegree}
+ \int_{R\times V}\varphi(q)\,d\sigma
+   =\lim_l\int_R\varphi(T_l)\det DT_l\,du\,dt
+   =D_{R,V}\int_V\varphi(q)\,dq .
+\end{equation}
+The first step follows by continuous cutoffs since the positive
+dominating measures converge and their limit gives no mass to the
+parameter boundary by \eqref{eq:domination}. For the second use the
+area formula \cite[Theorem~3.18, (3.5)]{Hajlasz} on the smooth maps,
+Lipschitz on $\overline R$, with weight
+$\varphi(T_l)\operatorname{sgn}\det DT_l$. The critical values are
+null by the same formula applied on the zero-Jacobian set. At regular
+values in $V$ there are finitely many preimages by compactness,
+boundary avoidance and local invertibility. The sum of the Jacobian
+signs is the degree by local linearization and the excision argument
+of \cite[proof of Proposition~2.30]{Hatcher}.
+
+Let $V_1\subset V$ consist of the targets having exactly one parameter
+root in $R$. This set is Borel. Existence in $\overline R$ is a closed
+condition, as is existence of two roots at distance at least $1/j$,
+and there are no boundary roots. The root varies continuously relative
+to $V_1$ by compactness and uniqueness. Since $\sigma$ is supported on
+the root graph, \eqref{eq:boxdegree} implies that its restriction to
+$R\times V_1$ is exactly the lift of $D_{R,V}\,dq|_{V_1}$ to that
+single graph. Its total variation has the same description with
+$|D_{R,V}|$.
+
+On each such graph with $D_{R,V}=0$, restricted to $u\in U_*$,
+the corresponding endpoint parameters have $\lambda\,dt$ measure zero
+by \eqref{eq:equivalent}. Their actual targets are null by
+\eqref{eq:joint}. There are only countably many graphs and every
+isolated root can be captured by one. The exceptional-chord analysis
+in Section~\ref{sec:chord} completes the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:rootbound}
+For any Borel parameter set $E$ in one chart,
+\begin{equation}\label{eq:rootbound}
+ \int_{Q_f}\#\{(u,t)\in E:(u,t)\text{ is a root of }q\}\,dq
+ \le \int_E h(u)\MA_{(1-t)f+tg}(du)\,dt .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The set $Q_f$ is Borel. To test for at least $r$ distinct chords,
+use compact parameters consisting of unit normals, endpoints and
+weights in $[0,1]$, and require the unordered endpoint pairs to have
+pairwise Hausdorff distances at least $1/j$. Take the union over $j$
+and restrict to the interior. Enumerate the single-root graphs above,
+removing earlier graphs from each. Every remaining piece is a root
+function on a Borel target set. Thus isolated roots can be counted
+measurably, and on $Q_f$ this misses at most a null set of targets.
+The total variation formula on the pieces bounds the integral of
+the count weighted by absolute local degree by $|\sigma|(E\times Q_f)$.
+Apply Lemma~\ref{lem:nonzero} and \eqref{eq:domination}, exhausting by
+compact parameter boxes.
+\end{proof}
+
+\section{Which families of normals sweep out volume?}\label{sec:null}
+In a fixed chart let $O=\R^n\times(0,1)$, $\xi=(u,t)$.
+We need the converse to the null-set implication of
+\eqref{eq:volume}, even for points without isolated roots.
+
+\begin{lemma}\label{lem:null}
+For every Borel $E\subset O$, $|T(E)|^*=0$ if and only if $\rho(E)=0$.
+\end{lemma}
+\begin{proof}
+Take the signed measure of \eqref{eq:sigma}. Its parameter marginal is
+\[
+ (\pi_\xi)_\#\sigma=-h(u)\sum_{i=0}^n(1-t)^{n-i}(-t)^i\mu_i(du)\,dt,
+\]
+by \eqref{eq:polynomial}, since $\mu_i$ is the $u$-marginal of
+$\lambda_i$. With $\theta_i=d\mu_i/d\nu$ the polynomial after
+factoring out $-h$ has leading coefficient $(-1)^n\sum_i\theta_i=(-1)^n$
+almost everywhere. By Fubini the variation of this marginal is
+equivalent to $\rho$, without restricting to $U_*$.
+
+We show that $|\sigma|(O\times W)=0$ for every Lebesgue null Borel
+set $W$ of targets. On a compact parameter box $J_0$ write
+$A_l=D^2f_l$, $B_l=D^2g_l$, $M_l=I+A_l+B_l$,
+$P_l=\operatorname{diag}(M_l^{1/2},1)$. We have
+\[
+ DT_l=\begin{pmatrix} I&0\\-u^\top&1\end{pmatrix}
+ \begin{pmatrix}(1-t)A_l-tB_l&-\nabla h_l\\0&-h_l\end{pmatrix}.
+\]
+The second factor has form $P_l C_l P_l$ with $C_l$ uniformly
+bounded since the upper left block lies between $-M_l$ and $M_l$
+and the remaining entries are bounded. Cofactor matrices multiply
+in the same order as their factors by the inverse transpose formula
+and continuity. Since $\|P_l^{-1}\|\le1$,
+\[
+ \|\cof DT_l\|\le C_{J_0}(\det P_l)^2=C_{J_0}\det M_l .
+\]
+The right side has uniformly bounded integral on $J_0$ by change of
+variables under the injective gradient of $h_l+|u|^2/2$, bounded
+on the horizontal box.
+
+For $\psi\in C_c^\infty(O)$ supported in $J_0$ put
+$\gamma=(\pi_q)_\#(\psi\sigma)$. For $\varphi\in C_c^\infty(\R^d)$,
+\[
+\begin{aligned}
+ \int\partial_i\varphi\,d\gamma
+ &=\lim_l\int\psi\,(\partial_i\varphi)(T_l)\det DT_l\,d\xi\\
+ &=-\lim_l\int\varphi(T_l)\sum_k(\cof DT_l)_{ik}\partial_k\psi\,d\xi .
+\end{aligned}
+\]
+Indeed $(\cof DT_l)DT_l^\top=(\det DT_l)I$ and each cofactor row
+has zero divergence. In the determinant expansion terms differentiating
+another row cancel in pairs by interchanging the columns assigned
+to that row and row $i$, using equality of mixed derivatives.
+The last integral is bounded by $C_\psi\|\varphi\|_\infty$ uniformly.
+Integrating along translations and testing against smooth functions
+of supremum norm at most one gives
+$\|\gamma(\cdot+w)-\gamma\|_{\rm TV}\le \sqrt d\, C_\psi |w|$.
+Such tests determine total variation by regularity and smooth
+approximation. Averaging over a smooth probability kernel supported
+in a ball of radius $\eps$ gives absolutely continuous measures
+converging to $\gamma$ in total variation. Thus $\gamma$ is absolutely
+continuous.
+
+For every Borel $W'\subset W$ and every such $\psi$ we have
+$\int_{O\times W'}\psi(\xi)\,d\sigma=0$. Fixing $W'$ first shows
+that $\sigma$ vanishes on all rectangles $E'\times W'$ with $E'$
+relatively compact Borel. Uniqueness of finite signed measures on
+rectangles, then exhaustion in the parameter, gives
+$|\sigma|(O\times W)=0$. Now if $T(E)\subset W$, graph support gives
+$|\sigma|(E\times\R^d)=0$, hence $\rho(E)=0$ by the parameter
+marginal. The other direction follows from \eqref{eq:volume}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+The set $\mathcal B$ is a countable union of compact sets by imposing
+lengths at least $1/j$ on parallel segments in opposite faces and
+projecting compact data. Hence $Z$ and the set $Y$ in
+\eqref{eq:infty} are measurable by compact exhaustion.
+In a bounded closed normal box $M$ let $A$ be the set of parameters
+$u$ representing normals in $\mathcal B$. The corresponding faces
+of $D$ project onto $\partial h(A)$. Their union lies on the graph
+of the Lipschitz function $x\mapsto\min_{v\in M}(h(v)-v\cdot x)$,
+since equality is attained at the active $u$. Thus this union has
+zero surface area exactly when $\nu(A)=0$. By Lemma~\ref{lem:null}
+this is equivalent to $|T(A\times(0,1))|=0$. Taking the finite
+atlas, these images together give $Y$ up to points of $\bd K$,
+a null set. Now use \eqref{eq:infty} and Section~\ref{sec:finite}.
+Almost everywhere finiteness implies integrability by
+Theorem~\ref{thm:upper}, proved independently below, and the converse
+is immediate.
+\end{proof}
+
+\subsection*{Rigidity of the lower bound}
+We now prove $\overline N(K)\ge1$ and characterize equality when the
+mean is finite. For $q\in K$ define
+\[
+ t(q,v)=\frac{h_K(v)-q\cdot v}{h_D(v)},\qquad
+ \alpha(q)=\max_{v\in S^{d-1}} t(q,v).
+\]
+At a root this is exactly the negative endpoint weight. Since
+$t(q,-v)=1-t(q,v)$, we have $\alpha\ge1/2$, with equality precisely
+for a center of symmetry by the support function criterion. At an
+interior point $q$ write $\alpha=\alpha(q)<1$. Then
+$(1-\alpha)(K-q)\subset -\alpha(K-q)$ by support comparison,
+with equality of supports at any maximizing $v$. Thus for any
+$x\in F(K,v)$ there is $y\in F(K,-v)$ with $q=(1-\alpha)x+\alpha y$.
+This proves the lower bound pointwise.
+
+If $K$ has no center of symmetry, continuity on the compact body gives
+$\min_K\alpha>1/2$. Choose an open interval around $1/2$ of radius
+smaller than $\min_K\alpha-1/2$. Chords with $t$ in this interval
+differ from the extremal chord just found, even upon reversal,
+since the weights are determined by the endpoints and $q$.
+They sweep out positive volume by Lemma~\ref{lem:null}. Indeed in
+any one chart $\partial h(\R^n)$ contains the interior of the
+horizontal projection of $D$. For each such $p$ the function
+$h(u)-p\cdot u$ is coercive by using a ball around $p$ in the
+projection and boundedness of the vertical coordinates of $D$.
+It therefore attains its minimum. Thus $\overline N(K)>1$.
+
+Conversely, suppose $K$ is centrally symmetric and the mean is finite.
+For almost every interior point every root has opposite faces with
+complementary directions in the sense that their direction spaces
+intersect trivially. Symmetry makes these spaces identical, so the
+faces are points. Each chord therefore passes through the center,
+and away from it there can be only one. Thus $\overline N(K)=1$.
+Central symmetry by itself allows infinite mean, as the example in
+Section~1 shows.
+
+\section{Persistence and the sharp bound}\label{sec:persist}
+
+We now transfer a count from polytopes. The mean itself can be
+discontinuous even within the planar class in general relative
+position \cite[p.~799]{BHS}. The point of the local degree is that
+almost every \emph{finite} count survives in one direction.
+
+\begin{proposition}\label{prop:lower}
+For almost every $q\in Q_f$ and every sequence of convex bodies
+$K_j\to K$ in Hausdorff distance,
+\[
+                   N_K(q)\le\liminf_j N_{K_j}(q).
+\]
+Here and below we extend the counts by zero off the interiors.
+\end{proposition}
+
+\begin{proof}
+Choose $q$ outside the exceptional set in the nonzero degree
+argument of Lemma~\ref{lem:nonzero}. It is interior to all sufficiently close bodies, by
+uniform convergence of support functions on the sphere.
+Take disjoint open neighborhoods of its finitely many unordered
+endpoint pairs. For each chord fix one oriented root and a closed
+parameter box isolating it in its interior. The only pair giving
+$q$ on that box is the indicated pair, by uniqueness at the root.
+
+For all large $j$, the box for each chord contains a root for $K_j$.
+Indeed, on the boundary the equation for $K$ avoids $q$ even with
+all allowed subgradients. The same holds throughout a straight-line
+homotopy of sufficiently fine smooth approximations of the maps for
+$K$ and $K_j$. Otherwise take $j\to\infty$ and approximation errors
+tending to zero on an enlarged box. Compactness and the subgradient
+inequality put both limiting values at the same parameter in the
+convex set of allowed values for $K$, contradicting avoidance.
+Thus for all sufficiently large $j$ and sufficiently fine smoothing
+the degree is the same nonzero integer. Keeping $j$ fixed, take the
+smoothing to zero to get an actual root by compactness. Any endpoint
+pairs so obtained lie eventually in the prescribed neighborhood,
+since otherwise a converging subsequence yields a different pair
+for $K$ on the closed box. The chords furnished by different boxes
+are therefore distinct.
+\end{proof}
+
+\subsection*{Passage from the polytope formula}
+
+There are polytopes $P_j\to K$ with $P_j,-P_j$ in general relative
+position. Take finer finite nets in $K$ and perturb their points
+by arbitrarily small amounts before taking convex hulls. For two
+disjoint nonempty groups of points choose a base point in each and
+take all differences to the respective base points, excluding the
+bases. Require independence whenever the total number of differences
+is at most $d$. Each is an open dense condition by the minors test,
+as the differences for any one choice can be prescribed arbitrarily.
+There are finitely many choices for each net. For opposite faces take
+affine bases among the vertices. All differences lie in one linear
+hyperplane, so there must be fewer than $d$ of them, and they are
+independent. This proves the assertion.
+
+For clarity we derive the formula of \cite[Theorem~1.1, (1.2)]{BHS}
+in the case needed here. Write $P$ for such a polytope, $D_P=P-P$
+and $P_t=(1-t)P+t(-P)$. With $v$ an outer unit facet normal of
+$D_P$, put $F=F(P,v)$ and $G=F(-P,v)$. Except on a finite union
+of lower-dimensional convex hulls, each oriented chord through a
+point comes from one such $v$. Indeed, if $\dim(F+G)<d-1$, then
+$\conv(F\cup(-G))$ has dimension at most $\dim(F+G)+1<d$.
+An oriented chord with two distinct facet normals lies in this
+exception by taking their bisector. For a fixed facet normal, the height of an interior point
+of $P$ in the hull fixes $t$ and the direct sum of the face directions
+then fixes both endpoints.
+Thus summing the hull volumes counts twice the chord integral.
+Slicing each hull at parameter $t$ gives $(1-t)F-tG$. Its
+$(d-1)$-volume is that of $(1-t)F+tG$ by reflection on one summand
+in complementary directions, with absolute determinant one. Hence
+\[
+  2\int_P N_P(q)\,dq
+  =\int_0^1\sum_v h_{D_P}(v)\HH^{d-1}(F(P_t,v))\,dt .
+\]
+For $0<t<1$ these are precisely the facet normals of $P_t$, since
+positive scalings of the two faces preserve the dimension of their sum.
+
+The sum is the right derivative at zero of $|P_t+\delta D_P|$
+in $\delta$. For the upper bound, shift each defining facet plane
+out by $\delta h_{D_P}(v)$. Each new point of the sum lies beyond
+at least one old plane and in its corresponding slab. Its orthogonal
+projection to that plane is within $o(1)$ of the facet, uniformly
+by compactness as $\delta\downarrow0$. For the lower bound, take
+compact subsets of the relative interiors of all facets and sweep
+each by $s z_v$, $0<s\le\delta$, with $z_v\in F(D_P,v)$.
+These prisms lie in the added region and are disjoint for sufficiently
+small $\delta$. Exhaust the relative interiors.
+
+All $P_t$ contain translates of a ball of fixed positive radius, so
+the difference quotients are uniformly bounded by comparison with
+dilates about the ball centers. Writing $J(t)=|P_t|$ and
+$\beta=\delta/(1+2\delta)$, dominated convergence gives
+\[
+\begin{aligned}
+ 2\int_P N_P(q)\,dq
+  &=\lim_{\delta\downarrow0}\frac1\delta
+   \left((1+2\delta)^{d+1}\int_\beta^{1-\beta}J(t)\,dt
+                  -\int_0^1J(t)\,dt\right)\\
+  &=2\left((d+1)\int_0^1J(t)\,dt-|P|\right).
+\end{aligned}
+\]
+Here $P_t+\delta D_P=(1+2\delta)P_{(t+\delta)/(1+2\delta)}$.
+Applying Proposition~\ref{prop:lower} and Fatou's lemma to $P_j$,
+then using volume continuity and bounded convergence on the right,
+proves
+\begin{equation}\label{eq:bound}
+        \int_{Q_f}N_K(q)\,dq\le(d+1)\int_0^1|K_t|\,dt-|K|.
+\end{equation}
+
+\subsection*{The volume inequality and its equality case}
+
+We include a proof of the Rogers--Shephard bound in the form
+recorded in \cite[p.~801, (3.6)]{BHS}. Consider the convex body
+\[
+ \mathcal L=\{(x,y,t):0\le t\le1,\ x\in(1-t)K,\ y\in tK\}
+\]
+and project to $p=(x-y,t)$, keeping $y$ as fiber coordinate.
+The image $P$ has slices $K_t$ and the fiber $Y(p)$ above
+$p=(z,t)$ is $tK\cap((1-t)K-z)$. At $p_*=(0,1/2)$ the fiber is
+$K/2$ and $p_*$ is interior to $P$ since the nearby slices contain
+a common ball around zero. Write $p=(1-r)p_*+rp_0$ with $p_0\in\bd P$,
+$0\le r\le1$. Then
+\[
+       Y(p)\supset (1-r)K/2+rY(p_0).
+\]
+The change of coordinates has absolute determinant one, and the
+volume in $P$ up to radius $r$ in these coordinates is $r^{d+1}|P|$.
+Integration yields
+\[
+ |K|^2\int_0^1 t^d(1-t)^d\,dt
+ =|\mathcal L|\ge\frac{|K|}{2^d}|P|(d+1)
+                       \int_0^1r^d(1-r)^d\,dr.
+\]
+Thus $(d+1)|P|\le 2^d|K|$, proving the upper bound.
+
+In equality the lower bound $(1-r)^d|K|/2^d$ on the fiber volume
+is attained throughout $\inte P$ by continuity. Indeed $r$ is the
+continuous gauge of $P-p_*$ at $p-p_*$. Upper semicontinuity of
+fiber volume follows by compactness, and for $p'\to p$ interior
+write $p'=(1-\eps)p+\eps p''$ with $p''\in P$ and $\eps\to0$.
+Then $Y(p')$ contains a translate of $(1-\eps)Y(p)$.
+Taking $p_0=(-v/2,1/2)$ for $v\in\bd D$ and doubling the fibers gives
+\begin{equation}\label{eq:meet}
+ K\cap(K+rv)=(1-r)K+r x_v,\qquad 0<r<1,
+\end{equation}
+for every $x_v\in K\cap(K+v)$. Indeed, inclusion with equal volume
+between full-dimensional convex bodies implies equality. That
+intersection at $r=1$ is a singleton since a bounded nonempty set
+cannot admit a nonzero translation period. The point $x_v$ depends
+continuously on $v$ by compactness.
+
+Call $u$ regular if it is the unique outer unit normal at some
+$y\in\bd K$. For these normals,
+\[
+                u\cdot v\ge0\quad\Longrightarrow\quad x_v\in F(K,u).
+\]
+If $u\cdot v>0$, then $y-rv\in K$ for all small $r>0$. Otherwise
+along a sequence decreasing to zero one could separate $y-rv$
+from $K$ by unit normals $u_r$ with $u_r\cdot v\le0$. Any limit
+would have to be $u$, a contradiction. Now use \eqref{eq:meet}
+at $y$ and take the scalar product with $u$. For $u\cdot v=0$
+rescale $v+\eps u$ radially onto $\bd D$ and pass to the limit.
+
+Translate so $0\in\inte K$. Finitely many regular normals have zero
+in the interior of their convex hull. To see this take the polar
+$K^\circ$. For a dense set of $b\ne0$ its face with normal $b$ is
+a singleton $\{z\}$, by almost everywhere existence of coordinate
+derivatives of the support function. The point $b/h_{K^\circ}(b)$
+of $\bd K$ has unique normal $z/|z|$, since every unit normal there
+divided by its support value belongs to that singleton. For any
+unit $a$ choose such $b$ close enough to $a$ to have $a\cdot z>0$,
+using boundedness of the polar and its inner ball about zero.
+Take a finite subcover by these open hemispheres and use separation.
+
+Choose a minimal subset $u_i$ of these normals containing zero in
+its convex hull. The points are affinely independent and have
+positive weights $\lambda_i$ summing to one with $\sum_i\lambda_i u_i=0$,
+since any affine dependence would allow a weight to be eliminated.
+They cannot lie in a closed hemisphere. Otherwise for some $v\in\bd D$
+we have $u_i\cdot v\ge0$ for all $i$, so
+$0=\sum_i\lambda_i u_i\cdot x_v=\sum_i\lambda_i h_K(u_i)>0$.
+Thus there are $d+1$ normals and any $d$ are linearly independent.
+Omitting $u_i$, the rest lie in an open hemisphere by independence.
+Their supporting planes therefore have a common point in $K$ by the
+same implication for $x_v$. The affine injection
+\[
+ x\longmapsto
+ \left(\frac{\lambda_i(h_K(u_i)-u_i\cdot x)}
+                   {\sum_j\lambda_j h_K(u_j)}\right)_i
+\]
+takes $K$ into the standard simplex and hits every vertex. Convexity
+proves that $K$ is a simplex.
+
+Conversely, in a simplex the two endpoints of a chord being counted
+have disjoint barycentric supports, which together must contain all
+vertices for an interior point. Each unordered bipartition into two
+nonempty groups works, by prescribing the values zero and one of an
+affine function on the groups. Normalizing the given barycentric
+coordinates on each group gives the unique pair. The count is
+$(2^{d+1}-2)/2=2^d-1$ everywhere in the interior.
+
+\section{The sharp difference-body estimate}\label{sec:mixed}
+Set
+\[
+ L(K)=(d+1)\int_0^1|K_t|\,dt-|K|,\qquad
+ V_j=V(K[d-j],-K[j]),
+\]
+where brackets indicate repetitions of arguments in a mixed volume.
+By the volume polynomial and the Alexandrov--Fenchel inequality
+\cite[(1.1), Theorem~1.1 and Lemma~2.8]{SV},
+\[
+ L(K)=\sum_{j=0}^d V_j-|K|,\qquad
+ |D|=\sum_{j=0}^d\binom dj V_j,\qquad V_j^2\ge V_{j-1}V_{j+1}
+ \quad(1\le j<d).
+\]
+Indeed each Bernstein polynomial $\binom dj t^j(1-t)^{d-j}$
+integrates to $1/(d+1)$. In the inequality the first two arguments
+are $K,-K$, followed by $d-j-1$ copies of $K$ and $j-1$ copies of
+$-K$. All $V_j$ are positive. Translate $K$ to contain a ball about
+zero, then use monotonicity in each slot, which follows for smooth
+positive curvature from the support integral in
+\cite[Corollary~2.5 and Lemmas~2.6, 2.8]{SV} and symmetry.
+For clarity, it suffices here to make the comparison for smooth
+positive curvature and pass to arbitrary $K$ by the approximation
+below. For smooth bodies the integral has a positive support
+function in the first slot and a positive mixed discriminant of
+positive definite matrices in the remaining slots.
+
+Reflection gives $V_j=V_{d-j}$. Thus $V_j$ is nondecreasing from
+the ends towards the middle, since successive ratios are nonincreasing
+and paired ratios are reciprocal. Put $w_0=w_d=1/2$ and $w_j=1$
+otherwise. The numbers $b_j=\binom dj/w_j$ have the same order
+because the two end values are $2$ and the next binomial coefficient
+is $d\ge2$. Hence
+\[
+ d|D|-2^dL(K)=
+ \tfrac12\sum_{i,j=0}^d w_i w_j(b_i-b_j)(V_i-V_j)\ge0.
+\]
+Theorem~\ref{thm:upper} gives
+\[
+              M(K)\le\int_{Q_f}N_K(q)\,dq\le L(K)\le d|D|/2^d .
+\]
+Strict convexity makes $\mathcal B$ empty, so by
+Theorem~\ref{thm:finite} the integral is $A(K)$. Since $d/2^d\le1/2$,
+this excludes the body asked for by Domokos and L\'angi, including
+when the curvature vanishes somewhere.
+
+\subsection{Strict inequality and odd counts in positive curvature}
+Return to the setting and notation of \eqref{eq:Q}. For $0<t<1$,
+\[
+        |\det((1-t)A-tB)|<\det((1-t)A+tB)
+\]
+by simultaneous diagonalization by congruence. The right side is the
+determinant of the derivative of the support point map for $K_t$.
+Indeed this map is $(1-t)x(v)-t x(-v)$, the gradient of the
+homogeneous support function. Thus the restricted Hessian is positive
+definite and the support function is $C^2$ off zero, as required also
+for $D$. The support integral for mixed volumes
+\cite[(1.4), Corollary~2.5]{SV} and multilinearity yield
+\[
+ 2A(K)<d\int_0^1 V(D,K_t[d-1])\,dt
+       =\sum_{j=0}^{d-1}(V_j+V_{j+1})=2L(K).
+\]
+Here the first support factor in the integral is $h_D=w$ and all
+the remaining slots are identical. This strict estimate uses only
+the smooth formula and the mixed volume comparison.
+
+We recall why $M(K)=A(K)$ in this class, as in
+\cite[Theorem~1.1(1)]{Makeev}, whose proof on p.~235 treats the plane.
+Critical values of $Q$ have measure zero by the area formula, and
+each regular interior value has finitely many preimages by compactness
+and local invertibility, since $t=0,1$ give boundary points.
+Write $s=1-2t$ and identify $(v,s)$ with $(-v,-s)$ on
+$S^{d-1}\times\R$. For $|s|\le1$ use $Q(v,(1-s)/2)$.
+Extend for $s\ge1$ by $x(v)+(s-1)v$ and for $s\le-1$ by the
+identification. The added parts never meet the interior.
+
+The quotient compactified by one point is $\mathbb{RP}^d$, via
+$(v,s)\mapsto[v:s]$ with added point $[0:1]$. The map differs from
+$sv$ by a bounded amount. Hence the linear homotopy extends over
+infinity with values in the one-point compactification $S^d$.
+The map $sv$ has a unique preimage at every finite nonzero value
+and is locally a homeomorphism there. Its degree modulo two is one.
+By homotopy invariance and excision the same degree counts the
+preimages of any regular interior value of our extended map modulo
+two. Indeed the fundamental class modulo two maps to the local
+generator at each preimage, and the induced local maps are
+isomorphisms, so those generators add in the target
+\cite[Theorem~3.26 and the excision argument of Proposition~2.30]{Hatcher}.
+These quotient preimages count the unoriented chords. Thus the
+count is odd almost everywhere in the interior.
+
+\subsection{Sharpness even for the odd layers}
+Here is the smooth approximation used above. For a full-dimensional
+polytope $P$ with vertices $p_1,\ldots,p_m$ define
+\[
+ H_\eta(y)=\eta |y|\log\sum_i\exp\big(p_i\cdot y/(\eta |y|)\big)
+                 \quad(y\ne0),\qquad H_\eta(0)=0,\qquad\eta>0 .
+\]
+This is the maximum over probability vectors $\alpha$ of
+\[
+  y\cdot\sum_i\alpha_i p_i+\eta |y|S(\alpha),\qquad
+  S(\alpha)=-\sum_i\alpha_i\log\alpha_i,\qquad 0\log0=0.
+\]
+Indeed the normalized exponential weights give an interior stationary
+point and the expression is concave in $\alpha$. Thus $H_\eta$ is
+convex and positively homogeneous, and differs from $h_P$ on the
+sphere by a quantity between $0$ and $\eta\log m$. Fixing the optimal
+weights at any nonzero $y$ gives a smooth lower support touching there,
+with strictly positive tangential Hessian since $S(\alpha)>0$. Hence
+$H_\eta$ has positive definite tangential Hessian. Its gradient on
+the sphere embeds the sphere as the analytic boundary of a convex
+body $P_\eta$ of positive curvature, by the same argument as for
+$K_\eps$ in Section~\ref{sec:makeev}. This approximation together with
+finite nets works for any convex body. The volumes of $D$ and $K_t$
+are continuous under this approximation, with a uniform bound in $t$,
+so the mixed volume comparison passes to the limit. Individual
+coefficients also converge by polynomial interpolation.
+
+For a polytope $P$ in the general position used in
+Section~\ref{sec:persist}, $A(P)=L(P)$. By
+Proposition~\ref{prop:lower} and Fatou's lemma, for any sequence
+$\eta\downarrow0$,
+\[
+ L(P)\le\liminf_{\eta\downarrow0} A(P_\eta)
+ \le\limsup_{\eta\downarrow0} A(P_\eta)
+ \le\lim_{\eta\downarrow0}L(P_\eta)=L(P).
+\]
+In particular the count integral survives smoothing at these
+polytopes. Now let such polytopes tend to $B^d$. Choose $\eta$
+for each polytope so that the smoothing error in Hausdorff distance
+and the error in this integral both tend to zero. Since
+$L(B^d)=d|B^d|$ and $M(P_\eta)=A(P_\eta)$, we obtain
+\[
+                 \frac{M(P_\eta)}{|P_\eta-P_\eta|}
+                         \longrightarrow \frac{d}{2^d}.
+\]
+The ball itself has just one chord at every noncentral interior point.
+Its ratio is $2^{-d}$, illustrating the jump at the limit.
+
+\section*{Related manuscript}
+The covering and relative boundary lemmas, the chord charts, endpoint
+restrictions and the signed measure proof of nonzero local degree
+share text and proofs with the author's companion manuscript
+\emph{The parity of the number of affine diameters through a point}.
+The arguments needed here are included in full. We require no general parity
+theorem or assumption of unit absolute degree.
+
+\section*{Disclosure}
+Siyuan Li organized the project and set the research goals and
+acceptance criteria. OpenAI Codex with GPT models developed the
+proofs, wrote the manuscript and conducted the internal reviews.
+There has been no independent human verification. We make no
+priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{BHS}
+I.~B\'ar\'any, D.~Hug and R.~Schneider,
+\href{https://doi.org/10.1090/proc12746}{Affine diameters of convex bodies},
+\emph{Proc. Amer. Math. Soc.} \textbf{144} (2016), 797--812.
+See also the \href{https://arxiv.org/abs/1403.7158v2}{2014 preprint, v2}.
+
+\bibitem{Ch}
+G.~D.~Chakerian,
+\href{https://www.inmabb.criba.edu.ar/revuma/pdf/v29n4/p282-290.pdf}{The number of diameters through a point inside an oval},
+\emph{Rev. Un. Mat. Argentina} \textbf{29} (1984), 282--290.
+
+\bibitem{DL}
+G.~Domokos and Z.~L\'angi,
+\href{https://doi.org/10.1556/012.2015.52.4.1320}{On the average number of normals through points of a convex body},
+\emph{Studia Sci. Math. Hungar.} \textbf{52} (2015), 457--476.
+Question numbers refer to the
+\href{https://real.mtak.hu/16578/1/DomokosLangi_revised.pdf}{authors' revised manuscript}
+and \href{https://arxiv.org/abs/1406.0813v1}{first preprint}.
+
+\bibitem{Hajlasz}
+P.~Haj\l asz,
+\href{https://sites.pitt.edu/~hajlasz/Notatki/Analysis_4.pdf}{\emph{Geometric Analysis}},
+lecture notes, Section 3.3.
+
+\bibitem{Hatcher}
+A.~Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{\emph{Algebraic Topology}},
+Cambridge University Press, 2002.
+
+\bibitem{Hug}
+D.~Hug,
+\href{https://freidok.uni-freiburg.de/files/167349/eImSPp5dJwpQQ9At/Habilitationsschrift+Daniel+Hug.pdf}{\emph{Measures, curvatures and currents in convex geometry}},
+Habilitationsschrift, Albert-Ludwigs-Universit\"at Freiburg, 1999.
+\bibitem{Makeev}
+V.~V.~Makeev,
+\href{https://www.mathnet.ru/eng/znsl1482}{A kinematic formula for affine diameters and affine medians of a convex set},
+\emph{Zap. Nauchn. Sem. POMI} \textbf{280} (2001), 234--238
+(in Russian).
+
+\bibitem{SV}
+Y.~Shenfeld and R.~van Handel,
+\href{https://arxiv.org/abs/1811.08710v4}{Mixed volumes and the Bochner method},
+arXiv:1811.08710v4 (2019).
+\end{thebibliography}
+\end{document}
